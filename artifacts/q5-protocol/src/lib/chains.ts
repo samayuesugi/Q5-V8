@@ -79,12 +79,6 @@ export const CHAINS: ChainDef[] = [
     demoBalance: "80.00", demoUsd: 536, change24h: -0.92,
   },
   {
-    id: "near",      name: "NEAR Protocol", nativeSymbol: "NEAR", layer: "L1", isEVM: false,
-    color: "#00C08B", logoUrl: "https://assets.coingecko.com/coins/images/10365/small/near_icon.png",
-    explorerBase: "https://nearblocks.io/address/",
-    demoBalance: "120.00", demoUsd: 564, change24h: 1.44,
-  },
-  {
     id: "aptos",     name: "Aptos",         nativeSymbol: "APT",  layer: "L1", isEVM: false,
     color: "#00B5C3", logoUrl: "https://assets.coingecko.com/coins/images/26455/small/aptos_round.png",
     explorerBase: "https://explorer.aptoslabs.com/account/",
@@ -130,12 +124,6 @@ export const CHAINS: ChainDef[] = [
     color: "#EC796B", logoUrl: "https://assets.coingecko.com/coins/images/26433/small/starknet.png",
     explorerBase: "https://starkscan.co/contract/",
     demoBalance: "600.00", demoUsd: 342, change24h: -3.20,
-  },
-  {
-    id: "linea",     name: "Linea",         nativeSymbol: "ETH",  layer: "L2", isEVM: true, wagmiChainId: 59144,
-    color: "#61DFFF", logoUrl: "https://assets.coingecko.com/asset_platforms/images/139/small/linea.png",
-    explorerBase: "https://lineascan.build/address/",
-    demoBalance: "0.1800", demoUsd: 603, change24h: 2.14,
   },
   {
     id: "mantle",    name: "Mantle",        nativeSymbol: "MNT",  layer: "L2", isEVM: true, wagmiChainId: 5000,

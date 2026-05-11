@@ -6,7 +6,7 @@ import { useLocation } from "wouter";
 
 const features = [
   { icon: Shield,     label: "Non-Custodial", desc: "Your keys, your assets — always." },
-  { icon: Zap,        label: "20 Networks",   desc: "EVM & non-EVM: Base, Ethereum, Solana, Arbitrum, BNB, Polygon & more." },
+  { icon: Zap,        label: "16 Networks",   desc: "EVM & non-EVM: Base, Ethereum, Solana, Arbitrum, BNB, Polygon & more." },
   { icon: TrendingUp, label: "Yield Strategies", desc: "Automated compounding returns." },
 ];
 

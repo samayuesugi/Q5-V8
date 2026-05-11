@@ -130,7 +130,7 @@ export function AuthScreen() {
           <div className="space-y-3">
             {[
               { icon: "🔒", label: "Non-custodial", sub: "Keys encrypted locally, never leave your device" },
-              { icon: "⛓️", label: "20 Networks",    sub: "EVM & non-EVM: Base, Ethereum, Solana, BNB & more" },
+              { icon: "⛓️", label: "16 Networks",    sub: "EVM & non-EVM: Base, Ethereum, Solana, BNB & more" },
               { icon: "📈", label: "Yield Strategies", sub: "Automated compounding with up to 9.8% APY" },
             ].map(f => (
               <div key={f.label} className="flex items-start gap-3">
@@ -178,7 +178,7 @@ export function AuthScreen() {
 
               {/* Feature pills */}
               <div className="px-8 pb-5 flex items-center justify-center gap-2 flex-wrap">
-                {["20 Networks", "AES-256", "Non-custodial"].map(f => (
+                {["16 Networks", "AES-256", "Non-custodial"].map(f => (
                   <span key={f} className="text-[11px] font-semibold px-3 py-1 rounded-full text-primary"
                     style={{ background: "rgba(124,111,160,0.1)", border: "1px solid rgba(124,111,160,0.2)" }}>
                     {f}

@@ -1,13 +1,13 @@
 import { createConfig, http, fallback } from "wagmi";
 import {
   baseSepolia, mainnet, bsc, polygon, arbitrum, base,
-  optimism, avalanche, blast, linea, mantle, zkSync, scroll,
+  optimism, avalanche, blast, mantle,
 } from "wagmi/chains";
 import { coinbaseWallet, injected, walletConnect } from "wagmi/connectors";
 
 export const EVM_CHAINS = [
   mainnet, bsc, polygon, arbitrum, base, optimism, avalanche,
-  blast, linea, mantle, zkSync, scroll, baseSepolia,
+  blast, mantle, baseSepolia,
 ] as const;
 
 const wcProjectId = import.meta.env.VITE_WALLETCONNECT_PROJECT_ID as string | undefined;
@@ -41,10 +41,7 @@ export const config = createConfig({
     [optimism.id]:    transport(optimism.id),
     [avalanche.id]:   transport(avalanche.id),
     [blast.id]:       transport(blast.id),
-    [linea.id]:       transport(linea.id),
     [mantle.id]:      transport(mantle.id),
-    [zkSync.id]:      transport(zkSync.id),
-    [scroll.id]:      transport(scroll.id),
     [baseSepolia.id]: transport(baseSepolia.id),
   },
 });

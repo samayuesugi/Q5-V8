@@ -1,6 +1,6 @@
 import {
   base, mainnet, bsc, arbitrum, polygon, avalanche,
-  optimism, blast, linea, mantle, zkSync, scroll,
+  optimism, blast, mantle,
 } from "viem/chains";
 import { createPublicClient, http, type Chain } from "viem";
 
@@ -302,33 +302,6 @@ export const SUPPORTED_CHAINS: ChainConfig[] = [
     ],
   },
   {
-    id: 59144,
-    viemChain: linea,
-    name: "Linea",
-    shortName: "linea",
-    nativeSymbol: "ETH",
-    color: "#61DFFF",
-    logoUrl: "https://assets.coingecko.com/asset_platforms/images/139/small/linea.png",
-    explorerBase: "https://lineascan.build/address/",
-    tokens: [
-      {
-        symbol: "ETH",
-        name: "Ethereum",
-        decimals: 18,
-        coingeckoId: "ethereum",
-        logoUrl: "https://assets.coingecko.com/coins/images/279/small/ethereum.png",
-      },
-      {
-        symbol: "USDC",
-        name: "USD Coin",
-        decimals: 6,
-        address: "0x176211869cA2b568f2A7D4EE941E073a821EE1ff",
-        coingeckoId: "usd-coin",
-        logoUrl: "https://assets.coingecko.com/coins/images/6319/small/usdc.png",
-      },
-    ],
-  },
-  {
     id: 5000,
     viemChain: mantle,
     name: "Mantle",
@@ -350,60 +323,6 @@ export const SUPPORTED_CHAINS: ChainConfig[] = [
         name: "USD Coin",
         decimals: 6,
         address: "0x09Bc4E0D864854c6aFB6eB9A9cdF58aC190D0dF9",
-        coingeckoId: "usd-coin",
-        logoUrl: "https://assets.coingecko.com/coins/images/6319/small/usdc.png",
-      },
-    ],
-  },
-  {
-    id: 324,
-    viemChain: zkSync,
-    name: "zkSync Era",
-    shortName: "zksync",
-    nativeSymbol: "ETH",
-    color: "#8C8DFC",
-    logoUrl: "https://assets.coingecko.com/coins/images/38043/small/ZKsyncIcon-Circle-Color.png",
-    explorerBase: "https://explorer.zksync.io/address/",
-    tokens: [
-      {
-        symbol: "ETH",
-        name: "Ethereum",
-        decimals: 18,
-        coingeckoId: "ethereum",
-        logoUrl: "https://assets.coingecko.com/coins/images/279/small/ethereum.png",
-      },
-      {
-        symbol: "USDC",
-        name: "USD Coin",
-        decimals: 6,
-        address: "0x1d17CBcF0D6D143135aE902365D2E5e2A16538D4",
-        coingeckoId: "usd-coin",
-        logoUrl: "https://assets.coingecko.com/coins/images/6319/small/usdc.png",
-      },
-    ],
-  },
-  {
-    id: 534352,
-    viemChain: scroll,
-    name: "Scroll",
-    shortName: "scroll",
-    nativeSymbol: "ETH",
-    color: "#EEB781",
-    logoUrl: "https://assets.coingecko.com/coins/images/34061/small/Scroll_Symbol.png",
-    explorerBase: "https://scrollscan.com/address/",
-    tokens: [
-      {
-        symbol: "ETH",
-        name: "Ethereum",
-        decimals: 18,
-        coingeckoId: "ethereum",
-        logoUrl: "https://assets.coingecko.com/coins/images/279/small/ethereum.png",
-      },
-      {
-        symbol: "USDC",
-        name: "USD Coin",
-        decimals: 6,
-        address: "0x06eFdBFf2a14a7c8E15944D1F4A48F9F95F663A4",
         coingeckoId: "usd-coin",
         logoUrl: "https://assets.coingecko.com/coins/images/6319/small/usdc.png",
       },

@@ -44,7 +44,7 @@ export default function WalletPage() {
         <h1 className="text-3xl font-black text-foreground tracking-tight">
           Q5 <span className="text-gradient">Wallet</span>
         </h1>
-        <p className="text-sm text-muted-foreground mt-0.5">Self-custodial · 20 networks · Real-time balances</p>
+        <p className="text-sm text-muted-foreground mt-0.5">Self-custodial · 16 networks · Real-time balances</p>
       </motion.div>
 
       {/* ── Premium tab bar ── */}

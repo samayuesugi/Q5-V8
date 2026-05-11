@@ -174,10 +174,7 @@ const CHAINS_SUPPORTED = [
   { name: "BNB Chain",  logo: "https://assets.coingecko.com/coins/images/825/small/bnb-icon2_2x.png",                                       color: "#F3BA2F" },
   { name: "Avalanche",  logo: "https://assets.coingecko.com/coins/images/12559/small/Avalanche_Circle_RedWhite_Trans.png",                   color: "#E84142" },
   { name: "Blast",      logo: "https://assets.coingecko.com/coins/images/35494/small/Blast.png",                                             color: "#FCFC03" },
-  { name: "Linea",      logo: "https://assets.coingecko.com/asset_platforms/images/139/small/linea.png",                                     color: "#61DFFF" },
   { name: "Mantle",     logo: "https://assets.coingecko.com/coins/images/30980/small/token-logo.png",                                       color: "#6DB0A0" },
-  { name: "zkSync Era", logo: "https://assets.coingecko.com/coins/images/38043/small/ZKsyncIcon-Circle-Color.png",                           color: "#8C8DFC" },
-  { name: "Scroll",     logo: "https://assets.coingecko.com/coins/images/34061/small/Scroll_Symbol.png",                                    color: "#FFEEDA" },
   { name: "Solana",     logo: "https://assets.coingecko.com/coins/images/4128/small/solana.png",                                            color: "#9945FF" },
   { name: "Bitcoin",    logo: "https://assets.coingecko.com/coins/images/1/small/bitcoin.png",                                               color: "#F7931A" },
   { name: "Toncoin",    logo: "https://assets.coingecko.com/coins/images/17980/small/ton_symbol.png",                                       color: "#0088CC" },
@@ -185,7 +182,6 @@ const CHAINS_SUPPORTED = [
   { name: "Aptos",      logo: "https://assets.coingecko.com/coins/images/26455/small/aptos_round.png",                                      color: "#00B5C3" },
   { name: "Cardano",    logo: "https://assets.coingecko.com/coins/images/975/small/cardano.png",                                            color: "#0033AD" },
   { name: "Polkadot",   logo: "https://assets.coingecko.com/coins/images/12171/small/polkadot.png",                                         color: "#E6007A" },
-  { name: "NEAR",       logo: "https://assets.coingecko.com/coins/images/10365/small/near_icon.png",                                        color: "#00C08B" },
 ];
 
 function ChainBadge({ name, logo, color }: { name: string; logo: string; color: string }) {
@@ -313,7 +309,7 @@ export default function Landing() {
       <section className="w-full max-w-5xl mx-auto mb-24 px-4">
         <div className="text-center mb-6">
           <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-2">Supported Networks</p>
-          <p className="text-sm text-muted-foreground">Bridge & transact across 20 networks — EVM & non-EVM. Primary deployment on Base.</p>
+          <p className="text-sm text-muted-foreground">Bridge & transact across 16 networks — EVM & non-EVM. Primary deployment on Base.</p>
         </div>
         <div className="flex flex-wrap justify-center gap-2.5">
           {CHAINS_SUPPORTED.map((c) => <ChainBadge key={c.name} {...c} />)}
