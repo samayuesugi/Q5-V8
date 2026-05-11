@@ -92,63 +92,8 @@ export function AuthScreen() {
     background: "var(--input-bg)",
   };
 
-  const leftBg = isDark
-    ? "linear-gradient(160deg, rgba(20,14,40,0.92) 0%, rgba(10,7,20,0.96) 100%)"
-    : "linear-gradient(160deg, rgba(200,188,240,0.60) 0%, rgba(180,166,230,0.70) 100%)";
-
   return (
-    <div className="min-h-screen flex flex-col md:flex-row">
-
-      {/* ── Left panel — branding (desktop only) ── */}
-      <div className="hidden md:flex flex-col justify-between w-[42%] min-h-screen px-14 py-16 relative overflow-hidden"
-        style={{ background: leftBg, backdropFilter: "blur(2px)" }}
-      >
-        {/* Glow orbs */}
-        <div className="absolute top-[-80px] left-[-60px] w-96 h-96 rounded-full blur-3xl pointer-events-none"
-          style={{ background: "#7C6FA0", opacity: isDark ? 0.20 : 0.35 }} />
-        <div className="absolute bottom-[-60px] right-[-80px] w-80 h-80 rounded-full blur-3xl pointer-events-none"
-          style={{ background: "#5a4f80", opacity: isDark ? 0.10 : 0.20 }} />
-
-        {/* Logo */}
-        <div className="flex items-center gap-3 z-10">
-          <Q5Logo size={32} />
-          <span className={`text-xl font-black tracking-tight ${isDark ? "text-white" : "text-[#2a1f4a]"}`}>Q5 Protocol</span>
-        </div>
-
-        {/* Main copy */}
-        <div className="z-10 space-y-8">
-          <div>
-            <h2 className={`text-4xl font-black leading-tight mb-4 ${isDark ? "text-white" : "text-[#1e1540]"}`}>
-              Your assets.<br />
-              <span style={{ color: isDark ? "#A89CC8" : "#6B4FA0" }}>Your control.</span>
-            </h2>
-            <p className={`text-base leading-relaxed max-w-xs ${isDark ? "text-white/50" : "text-[#3a2d60]/70"}`}>
-              A self-custodial multi-chain wallet with algorithmic yield strategies on Base Chain. No extensions. No compromise.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            {[
-              { icon: "🔒", label: "Non-custodial", sub: "Keys encrypted locally, never leave your device" },
-              { icon: "⛓️", label: "16 Networks",    sub: "EVM & non-EVM: Base, Ethereum, Solana, BNB & more" },
-              { icon: "📈", label: "Yield Strategies", sub: "Automated compounding with up to 9.8% APY" },
-            ].map(f => (
-              <div key={f.label} className="flex items-start gap-3">
-                <span className="text-lg mt-0.5">{f.icon}</span>
-                <div>
-                  <p className={`text-sm font-semibold ${isDark ? "text-white/90" : "text-[#2a1f4a]"}`}>{f.label}</p>
-                  <p className={`text-xs mt-0.5 ${isDark ? "text-white/40" : "text-[#3a2d60]/55"}`}>{f.sub}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <p className={`text-xs z-10 ${isDark ? "text-white/25" : "text-[#3a2d60]/35"}`}>© 2025 Q5 Protocol. All rights reserved.</p>
-      </div>
-
-      {/* ── Right panel — auth form ── */}
-      <div className="flex-1 flex items-center justify-center px-4 py-12 md:py-0">
+    <div className="min-h-screen flex items-center justify-center px-4 py-12">
       <AnimatePresence mode="wait">
 
         {/* ── WELCOME ────────────────────────────────────────── */}
@@ -449,7 +394,6 @@ export function AuthScreen() {
         )}
 
       </AnimatePresence>
-      </div>
     </div>
   );
 }
