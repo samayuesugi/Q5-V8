@@ -7,6 +7,8 @@ import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { Navbar } from "@/components/Navbar";
+import { Sidebar } from "@/components/Sidebar";
+import { BottomTabBar } from "@/components/BottomTabBar";
 import { ThemeProvider } from "@/lib/theme";
 import { WalletProvider, useWallet } from "@/lib/walletContext";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -72,32 +74,42 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
 
 function Router() {
   const [location] = useLocation();
-  return (
-    <div className="min-h-screen pt-28">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={location} variants={pageVariants} initial="initial" animate="animate" exit="exit">
-          <ErrorBoundary>
-            <Suspense fallback={<PageSkeleton />}>
-              <Switch>
-                <Route path="/"           component={Landing} />
-                <Route path="/wallet"     component={WalletPage} />
-                <Route path="/vault">
-                  {() => <ProtectedRoute component={Vault} />}
-                </Route>
+  const { isLoggedIn } = useWallet();
 
-                <Route path="/governance">
-                  {() => <ProtectedRoute component={Governance} />}
-                </Route>
-                <Route path="/bridge">
-                  {() => <ProtectedRoute component={BridgePage} />}
-                </Route>
-                <Route component={NotFound} />
-              </Switch>
-            </Suspense>
-          </ErrorBoundary>
-        </motion.div>
-      </AnimatePresence>
-    </div>
+  const isLanding = location === "/";
+  const hasSidebar = isLoggedIn && !isLanding;
+
+  return (
+    <>
+      <Sidebar />
+      <BottomTabBar />
+      <div className={hasSidebar ? "md:pl-56" : ""}>
+        <div className={`min-h-screen ${hasSidebar ? "pt-[57px] md:pt-0 pb-20 md:pb-0" : "pt-20"}`}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={location} variants={pageVariants} initial="initial" animate="animate" exit="exit">
+              <ErrorBoundary>
+                <Suspense fallback={<PageSkeleton />}>
+                  <Switch>
+                    <Route path="/"           component={Landing} />
+                    <Route path="/wallet"     component={WalletPage} />
+                    <Route path="/vault">
+                      {() => <ProtectedRoute component={Vault} />}
+                    </Route>
+                    <Route path="/governance">
+                      {() => <ProtectedRoute component={Governance} />}
+                    </Route>
+                    <Route path="/bridge">
+                      {() => <ProtectedRoute component={BridgePage} />}
+                    </Route>
+                    <Route component={NotFound} />
+                  </Switch>
+                </Suspense>
+              </ErrorBoundary>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </>
   );
 }
 

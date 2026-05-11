@@ -90,8 +90,58 @@ export function AuthScreen() {
   };
 
   return (
-    /* bg-background covers the canvas so no stars bleed through */
-    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-background flex flex-col md:flex-row">
+
+      {/* ── Left panel — branding (desktop only) ── */}
+      <div className="hidden md:flex flex-col justify-between w-[42%] min-h-screen px-14 py-16 relative overflow-hidden"
+        style={{ background: "linear-gradient(160deg, rgba(20,14,40,1) 0%, rgba(10,7,20,1) 100%)" }}
+      >
+        {/* Glow orbs */}
+        <div className="absolute top-[-80px] left-[-60px] w-96 h-96 rounded-full blur-3xl opacity-20 pointer-events-none"
+          style={{ background: "#7C6FA0" }} />
+        <div className="absolute bottom-[-60px] right-[-80px] w-80 h-80 rounded-full blur-3xl opacity-10 pointer-events-none"
+          style={{ background: "#5a4f80" }} />
+
+        {/* Logo */}
+        <div className="flex items-center gap-3 z-10">
+          <Q5Logo size={32} />
+          <span className="text-xl font-black text-white tracking-tight">Q5 Protocol</span>
+        </div>
+
+        {/* Main copy */}
+        <div className="z-10 space-y-8">
+          <div>
+            <h2 className="text-4xl font-black text-white leading-tight mb-4">
+              Your assets.<br />
+              <span style={{ color: "#A89CC8" }}>Your control.</span>
+            </h2>
+            <p className="text-base text-white/50 leading-relaxed max-w-xs">
+              A self-custodial multi-chain wallet with algorithmic yield strategies on Base Chain. No extensions. No compromise.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            {[
+              { icon: "🔒", label: "Non-custodial", sub: "Keys encrypted locally, never leave your device" },
+              { icon: "⛓️", label: "6 EVM Chains",  sub: "Base, Ethereum, Arbitrum, Optimism & more" },
+              { icon: "📈", label: "Yield Strategies", sub: "Automated compounding with up to 9.8% APY" },
+            ].map(f => (
+              <div key={f.label} className="flex items-start gap-3">
+                <span className="text-lg mt-0.5">{f.icon}</span>
+                <div>
+                  <p className="text-sm font-semibold text-white/90">{f.label}</p>
+                  <p className="text-xs text-white/40 mt-0.5">{f.sub}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p className="text-xs text-white/25 z-10">© 2025 Q5 Protocol. All rights reserved.</p>
+      </div>
+
+      {/* ── Right panel — auth form ── */}
+      <div className="flex-1 flex items-center justify-center px-4 py-12 md:py-0">
       <AnimatePresence mode="wait">
 
         {/* ── WELCOME ────────────────────────────────────────── */}
@@ -392,6 +442,7 @@ export function AuthScreen() {
         )}
 
       </AnimatePresence>
+      </div>
     </div>
   );
 }

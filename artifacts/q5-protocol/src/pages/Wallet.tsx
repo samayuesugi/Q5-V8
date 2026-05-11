@@ -29,7 +29,7 @@ export default function WalletPage() {
   if (isLocked) return <LockScreen onUnlock={() => setActiveTab("overview")} />;
 
   return (
-    <div className="max-w-2xl mx-auto pt-6 pb-20 px-4 sm:px-6">
+    <div className="max-w-3xl mx-auto pt-6 md:pt-10 pb-20 px-4 sm:px-6 md:px-8">
       {/* ── Page header ── */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
