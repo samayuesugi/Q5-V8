@@ -24,11 +24,11 @@ export function AnimatedBackground() {
 
     const particleColors = isDark
       ? ["#7C6FA0", "#A89CC8", "#9B8BBF"]
-      : ["#6B5FA0", "#8B7BC8", "#7A6BB8"];
+      : ["#9B8FC0", "#C4B8E8", "#B09ED8"];
 
     const shootingStarColor = isDark
       ? (a: number) => `rgba(168,156,200,${a * 0.7})`
-      : (a: number) => `rgba(100,80,180,${a * 0.5})`;
+      : (a: number) => `rgba(140,120,200,${a * 0.45})`;
 
     const particles = Array.from({ length: 160 }, () => {
       const depth = 0.1 + Math.random() * 0.9;
@@ -66,7 +66,7 @@ export function AnimatedBackground() {
         ctx.beginPath();
         ctx.arc(p.x + nx * 28 * p.depth, p.y + ny * 28 * p.depth, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = isDark ? p.opacity : p.opacity * 0.55;
+        ctx.globalAlpha = isDark ? p.opacity : p.opacity * 0.45;
         ctx.fill();
         ctx.globalAlpha = 1;
       });
@@ -99,20 +99,10 @@ export function AnimatedBackground() {
     };
   }, [theme]);
 
-  if (theme !== "dark") {
-    return (
-      <div
-        className="fixed inset-0 z-[-1] pointer-events-none"
-        style={{ background: "#F8F7FC" }}
-      />
-    );
-  }
+  const bg = theme === "dark" ? "#000000" : "#EDE8FF";
 
   return (
-    <div
-      className="fixed inset-0 z-[-1] pointer-events-none"
-      style={{ background: "#000000" }}
-    >
+    <div className="fixed inset-0 z-[-1] pointer-events-none" style={{ background: bg }}>
       <canvas ref={canvasRef} className="w-full h-full" />
     </div>
   );

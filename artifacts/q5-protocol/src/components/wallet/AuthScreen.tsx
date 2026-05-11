@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useWallet } from "@/lib/walletContext";
+import { useTheme } from "@/lib/theme";
 import { Q5Logo } from "@/components/Q5Logo";
 import {
   Eye, EyeOff, AlertTriangle, Copy, CheckCircle2, KeyRound,
@@ -18,6 +19,8 @@ const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
 export function AuthScreen() {
   const { login, signup } = useWallet();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const [screen, setScreen] = useState<Screen>("welcome");
   const [email, setEmail]   = useState("");
   const [password, setPassword] = useState("");
@@ -89,33 +92,37 @@ export function AuthScreen() {
     background: "var(--input-bg)",
   };
 
+  const leftBg = isDark
+    ? "linear-gradient(160deg, rgba(20,14,40,0.92) 0%, rgba(10,7,20,0.96) 100%)"
+    : "linear-gradient(160deg, rgba(200,188,240,0.60) 0%, rgba(180,166,230,0.70) 100%)";
+
   return (
-    <div className="min-h-screen bg-background flex flex-col md:flex-row">
+    <div className="min-h-screen flex flex-col md:flex-row">
 
       {/* ── Left panel — branding (desktop only) ── */}
       <div className="hidden md:flex flex-col justify-between w-[42%] min-h-screen px-14 py-16 relative overflow-hidden"
-        style={{ background: "linear-gradient(160deg, rgba(20,14,40,1) 0%, rgba(10,7,20,1) 100%)" }}
+        style={{ background: leftBg, backdropFilter: "blur(2px)" }}
       >
         {/* Glow orbs */}
-        <div className="absolute top-[-80px] left-[-60px] w-96 h-96 rounded-full blur-3xl opacity-20 pointer-events-none"
-          style={{ background: "#7C6FA0" }} />
-        <div className="absolute bottom-[-60px] right-[-80px] w-80 h-80 rounded-full blur-3xl opacity-10 pointer-events-none"
-          style={{ background: "#5a4f80" }} />
+        <div className="absolute top-[-80px] left-[-60px] w-96 h-96 rounded-full blur-3xl pointer-events-none"
+          style={{ background: "#7C6FA0", opacity: isDark ? 0.20 : 0.35 }} />
+        <div className="absolute bottom-[-60px] right-[-80px] w-80 h-80 rounded-full blur-3xl pointer-events-none"
+          style={{ background: "#5a4f80", opacity: isDark ? 0.10 : 0.20 }} />
 
         {/* Logo */}
         <div className="flex items-center gap-3 z-10">
           <Q5Logo size={32} />
-          <span className="text-xl font-black text-white tracking-tight">Q5 Protocol</span>
+          <span className={`text-xl font-black tracking-tight ${isDark ? "text-white" : "text-[#2a1f4a]"}`}>Q5 Protocol</span>
         </div>
 
         {/* Main copy */}
         <div className="z-10 space-y-8">
           <div>
-            <h2 className="text-4xl font-black text-white leading-tight mb-4">
+            <h2 className={`text-4xl font-black leading-tight mb-4 ${isDark ? "text-white" : "text-[#1e1540]"}`}>
               Your assets.<br />
-              <span style={{ color: "#A89CC8" }}>Your control.</span>
+              <span style={{ color: isDark ? "#A89CC8" : "#6B4FA0" }}>Your control.</span>
             </h2>
-            <p className="text-base text-white/50 leading-relaxed max-w-xs">
+            <p className={`text-base leading-relaxed max-w-xs ${isDark ? "text-white/50" : "text-[#3a2d60]/70"}`}>
               A self-custodial multi-chain wallet with algorithmic yield strategies on Base Chain. No extensions. No compromise.
             </p>
           </div>
@@ -129,15 +136,15 @@ export function AuthScreen() {
               <div key={f.label} className="flex items-start gap-3">
                 <span className="text-lg mt-0.5">{f.icon}</span>
                 <div>
-                  <p className="text-sm font-semibold text-white/90">{f.label}</p>
-                  <p className="text-xs text-white/40 mt-0.5">{f.sub}</p>
+                  <p className={`text-sm font-semibold ${isDark ? "text-white/90" : "text-[#2a1f4a]"}`}>{f.label}</p>
+                  <p className={`text-xs mt-0.5 ${isDark ? "text-white/40" : "text-[#3a2d60]/55"}`}>{f.sub}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <p className="text-xs text-white/25 z-10">© 2025 Q5 Protocol. All rights reserved.</p>
+        <p className={`text-xs z-10 ${isDark ? "text-white/25" : "text-[#3a2d60]/35"}`}>© 2025 Q5 Protocol. All rights reserved.</p>
       </div>
 
       {/* ── Right panel — auth form ── */}
