@@ -113,13 +113,17 @@ export function WalletModal({ open, onClose }: WalletModalProps) {
     toast.success("Wallet imported!", { description: truncate(importedAddress) });
   };
 
+  const backdropClass = theme === "dark"
+    ? "fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
+    : "fixed inset-0 z-50 bg-black/30 backdrop-blur-sm";
+
   const modalBg = theme === "dark"
-    ? "linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--background)) 100%)"
-    : "rgba(255, 255, 255, 0.95)";
+    ? "linear-gradient(145deg, rgba(20, 15, 38, 0.82) 0%, rgba(10, 7, 20, 0.88) 100%)"
+    : "rgba(255, 255, 255, 0.97)";
 
   const modalShadow = theme === "dark"
-    ? "0 0 0 1px hsl(var(--primary)/0.25), 0 32px 80px rgba(0,0,0,0.55)"
-    : "0 8px 48px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.06)";
+    ? "0 0 0 1px hsl(var(--primary)/0.3), 0 32px 80px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06)"
+    : "0 8px 48px rgba(0,0,0,0.14), 0 1px 3px rgba(0,0,0,0.08), 0 0 0 1px rgba(124,111,160,0.15)";
 
   return createPortal(
     <AnimatePresence>
@@ -132,7 +136,7 @@ export function WalletModal({ open, onClose }: WalletModalProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-50 bg-black/72 backdrop-blur-md"
+            className={backdropClass}
             onClick={handleClose}
           />
 
@@ -147,7 +151,7 @@ export function WalletModal({ open, onClose }: WalletModalProps) {
           >
             <div
               className="relative w-full max-w-[420px] rounded-2xl overflow-hidden pointer-events-auto"
-              style={{ background: modalBg, backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", boxShadow: modalShadow }}
+              style={{ background: modalBg, backdropFilter: "blur(32px)", WebkitBackdropFilter: "blur(32px)", boxShadow: modalShadow }}
             >
               {/* Top accent line */}
               <div
