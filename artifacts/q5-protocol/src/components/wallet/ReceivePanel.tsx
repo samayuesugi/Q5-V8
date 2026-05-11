@@ -152,7 +152,7 @@ export function ReceivePanel({ address, chainId }: ReceivePanelProps) {
         style={{ background: "rgba(124,111,160,0.07)", border: "1px solid rgba(124,111,160,0.15)" }}>
         <Info size={13} className="text-primary/50 shrink-0 mt-0.5" />
         <p className="text-xs text-muted-foreground/50 leading-relaxed">
-          All 6 supported chains share the same EVM address. Only send tokens that are supported on the selected network.
+          All EVM-compatible chains share the same address. Non-EVM chains (Bitcoin, Solana, TON, etc.) use separate addresses. Only send tokens supported on the selected network.
         </p>
       </div>
     </motion.div>

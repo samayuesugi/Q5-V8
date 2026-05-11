@@ -152,7 +152,7 @@ export function Navbar() {
                       <p className="font-mono text-xs mt-1 break-all text-muted-foreground">
                         {address}
                       </p>
-                      <p className="text-xs text-primary mt-1">6 Chains · Self-Custodial</p>
+                      <p className="text-xs text-primary mt-1">20 Networks · Self-Custodial</p>
                     </div>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
