@@ -133,52 +133,6 @@ export function Navbar() {
                   <Settings size={16} />
                 </button>
 
-                {/* Wallet address dropdown */}
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button className="flex items-center gap-2 bg-primary/10 text-primary border border-primary/40 hover:bg-primary/20 glow-primary px-3 md:px-4" data-testid="button-wallet-connected">
-                      <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                      <Wallet size={14} />
-                      <span className="font-mono text-sm hidden sm:inline">
-                        {truncateAddress(address)}
-                      </span>
-                      <ChevronDown size={14} className="opacity-60" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-64 border border-primary/20">
-                    <div className="px-3 py-2.5">
-                      <p className="text-xs text-muted-foreground">Q5 Wallet</p>
-                      {email && <p className="text-xs text-primary/80 font-medium mt-0.5">{email}</p>}
-                      <p className="font-mono text-xs mt-1 break-all text-muted-foreground">
-                        {address}
-                      </p>
-                      <p className="text-xs text-primary mt-1">20 Networks · Self-Custodial</p>
-                    </div>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild>
-                      <Link href="/wallet" className="cursor-pointer flex items-center">
-                        <KeyRound size={14} className="mr-2" />
-                        Manage Wallet
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      className="cursor-pointer"
-                      onClick={() => setSettingsOpen(true)}
-                    >
-                      <Settings size={14} className="mr-2" />
-                      Settings
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      className="text-destructive hover:text-destructive cursor-pointer focus:text-destructive"
-                      onClick={handleLogout}
-                      data-testid="button-disconnect-wallet"
-                    >
-                      <LogOut size={14} className="mr-2" />
-                      Sign Out
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
               </>
             ) : (
               <Link href="/wallet">
