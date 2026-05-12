@@ -4,6 +4,7 @@ import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
 } from "recharts";
 import { Search, Sparkles, TrendingUp, TrendingDown, RefreshCw, Send, ChevronDown } from "lucide-react";
+import { useTheme } from "@/lib/theme";
 
 const API = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -94,6 +95,15 @@ function boldify(text: string) {
 }
 
 export default function Intelligence() {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+
+  const cardBg = isDark
+    ? "rgba(20,15,40,0.6)"
+    : "rgba(255,255,255,0.85)";
+  const tickColor = isDark ? "#888" : "#999";
+  const gridColor = isDark ? "rgba(124,111,160,0.08)" : "rgba(124,111,160,0.12)";
+
   const [coins, setCoins] = useState<CoinMarket[]>([]);
   const [coinsLoading, setCoinsLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -240,7 +250,7 @@ export default function Intelligence() {
         {/* ── Left: Coin Selector ── */}
         <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0, transition: { delay: 0.05 } }}
           className="rounded-2xl border border-primary/15 overflow-hidden flex flex-col h-fit lg:h-[calc(100vh-160px)] lg:sticky lg:top-4"
-          style={{ background: "var(--card-bg, rgba(20,15,40,0.6))", backdropFilter: "blur(12px)" }}>
+          style={{ background: cardBg, backdropFilter: "blur(12px)" }}>
 
           <div className="p-3 border-b border-primary/10">
             <div className="flex items-center gap-2 bg-primary/5 border border-primary/12 rounded-xl px-3 py-2">
@@ -299,7 +309,7 @@ export default function Intelligence() {
               {/* Stats bar */}
               <motion.div key={selected.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                 className="rounded-2xl border border-primary/15 p-4"
-                style={{ background: "var(--card-bg, rgba(20,15,40,0.6))", backdropFilter: "blur(12px)" }}>
+                style={{ background: cardBg, backdropFilter: "blur(12px)" }}>
 
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div className="flex items-center gap-3">
@@ -345,7 +355,7 @@ export default function Intelligence() {
 
               {/* Chart */}
               <div className="rounded-2xl border border-primary/15 p-4"
-                style={{ background: "var(--card-bg, rgba(20,15,40,0.6))", backdropFilter: "blur(12px)" }}>
+                style={{ background: cardBg, backdropFilter: "blur(12px)" }}>
 
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
@@ -374,10 +384,10 @@ export default function Intelligence() {
                           <stop offset="95%" stopColor={isUp ? "#34d399" : "#f87171"} stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,111,160,0.08)" vertical={false} />
-                      <XAxis dataKey="date" tick={{ fontSize: 10, fill: "#888" }} tickLine={false} axisLine={false}
+                      <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                      <XAxis dataKey="date" tick={{ fontSize: 10, fill: tickColor }} tickLine={false} axisLine={false}
                         interval={Math.floor(history.length / 5)} />
-                      <YAxis domain={[priceMin, priceMax]} tick={{ fontSize: 10, fill: "#888" }}
+                      <YAxis domain={[priceMin, priceMax]} tick={{ fontSize: 10, fill: tickColor }}
                         tickLine={false} axisLine={false} width={70}
                         tickFormatter={(v: number) => fmt(v, v < 1 ? 4 : 0)} />
                       <Tooltip content={<CustomTooltip />} />
@@ -394,7 +404,7 @@ export default function Intelligence() {
 
               {/* AI Analysis */}
               <div className="rounded-2xl border border-primary/15 overflow-hidden"
-                style={{ background: "var(--card-bg, rgba(20,15,40,0.6))", backdropFilter: "blur(12px)" }}>
+                style={{ background: cardBg, backdropFilter: "blur(12px)" }}>
 
                 <div className="flex items-center justify-between px-4 py-3 border-b border-primary/10">
                   <div className="flex items-center gap-2">
@@ -498,7 +508,7 @@ export default function Intelligence() {
           <div className="lg:hidden">
             <button onClick={() => setDropdownOpen(!dropdownOpen)}
               className="w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border border-primary/15 text-sm font-semibold text-foreground"
-              style={{ background: "var(--card-bg, rgba(20,15,40,0.6))" }}>
+              style={{ background: cardBg }}>
               <span>{selected ? `${selected.name} (${selected.symbol.toUpperCase()})` : "Select a coin"}</span>
               <ChevronDown size={15} className={`transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
             </button>
