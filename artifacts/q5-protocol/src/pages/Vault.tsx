@@ -412,49 +412,48 @@ export default function Vault() {
         )}
       </AnimatePresence>
 
-      {/* ── Top stat cards ── */}
+      {/* ── Top stat strip ── */}
       <motion.div custom={1} variants={sectionVariants} initial="hidden" animate="visible"
-        className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6"
+        className="mb-6 rounded-xl border overflow-hidden"
+        style={{ borderColor: "var(--panel-border)", background: "var(--panel-bg)" }}
       >
-        {[
-          {
-            label: "Total Value",
-            value: `$${totalPortfolio.toLocaleString()}`,
-            sub: isProfit ? `+${portfolioGrowthPct}% all-time` : `${portfolioGrowthPct}% all-time`,
-            subColor: isProfit ? "text-green-400" : "text-red-400",
-            icon: <TrendingUp size={16} className={isProfit ? "text-green-400" : "text-red-400"} />,
-          },
-          {
-            label: "Deposited",
-            value: `$${depositedAmount.toLocaleString()}`,
-            sub: "Your principal",
-            subColor: "text-muted-foreground",
-            icon: <Wallet size={16} className="text-primary" />,
-          },
-          {
-            label: "Net Profit",
-            value: `+$${portfolioGrowth.toLocaleString()}`,
-            sub: "After fees",
-            subColor: "text-muted-foreground",
-            icon: <ArrowUpRight size={16} className="text-green-400" />,
-          },
-          {
-            label: "Active Strategy",
-            value: "Correlation",
-            sub: "15% perf fee · LIVE",
-            subColor: "text-primary",
-            icon: <Activity size={16} className="text-primary" />,
-          },
-        ].map((stat) => (
-          <div key={stat.label} className="glass-card p-5">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
-              {stat.icon}
-              <span>{stat.label}</span>
+        <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0"
+          style={{ "--tw-divide-opacity": 1, borderColor: "var(--panel-divider)" } as React.CSSProperties}>
+          {[
+            {
+              label: "Total Value",
+              value: `$${totalPortfolio.toLocaleString()}`,
+              sub: isProfit ? `+${portfolioGrowthPct}% all-time` : `${portfolioGrowthPct}% all-time`,
+              subColor: isProfit ? "text-green-400" : "text-red-400",
+            },
+            {
+              label: "Deposited",
+              value: `$${depositedAmount.toLocaleString()}`,
+              sub: "Your principal",
+              subColor: "text-muted-foreground",
+            },
+            {
+              label: "Net Profit",
+              value: `+$${portfolioGrowth.toLocaleString()}`,
+              sub: "After fees",
+              subColor: "text-green-400",
+            },
+            {
+              label: "Active Strategy",
+              value: "Correlation",
+              sub: "15% perf fee · LIVE",
+              subColor: "text-primary",
+            },
+          ].map((stat) => (
+            <div key={stat.label} className="px-5 py-4" style={{ borderColor: "var(--panel-divider)" }}>
+              <div className="text-[11px] text-muted-foreground/70 uppercase tracking-wide font-medium mb-1.5">
+                {stat.label}
+              </div>
+              <div className="text-xl font-bold tracking-tight text-foreground">{stat.value}</div>
+              <div className={`text-xs mt-0.5 ${stat.subColor}`}>{stat.sub}</div>
             </div>
-            <div className="text-xl font-bold tracking-tight">{stat.value}</div>
-            <div className={`text-xs mt-1 ${stat.subColor}`}>{stat.sub}</div>
-          </div>
-        ))}
+          ))}
+        </div>
       </motion.div>
 
       {/* ── Chart + Allocation ── */}
@@ -721,18 +720,23 @@ export default function Vault() {
                             <p className="text-muted-foreground text-sm leading-relaxed mb-5">{crate.description}</p>
 
                             {/* Key metrics */}
-                            <div className="grid grid-cols-4 gap-2 mb-5">
-                              {[
-                                { label: "APY", value: crate.apy, color: "text-green-400" },
-                                { label: "Max DD", value: crate.drawdown, color: "text-orange-400" },
-                                { label: "Sharpe", value: crate.sharpe, color: "text-foreground" },
-                                { label: "TVL", value: crate.tvl, color: "text-primary" },
-                              ].map((m) => (
-                                <div key={m.label} className="rounded-xl border border-primary/10 bg-primary/5 p-3 text-center">
-                                  <div className={`text-base font-bold ${m.color}`}>{m.value}</div>
-                                  <div className="text-xs text-muted-foreground mt-0.5">{m.label}</div>
-                                </div>
-                              ))}
+                            <div className="rounded-xl border overflow-hidden mb-5"
+                              style={{ borderColor: "var(--panel-border)", background: "var(--panel-bg)" }}>
+                              <div className="grid grid-cols-4 divide-x"
+                                style={{ borderColor: "var(--panel-divider)" }}>
+                                {[
+                                  { label: "APY", value: crate.apy, color: "text-green-400" },
+                                  { label: "Max DD", value: crate.drawdown, color: "text-orange-400" },
+                                  { label: "Sharpe", value: crate.sharpe, color: "text-foreground" },
+                                  { label: "TVL", value: crate.tvl, color: "text-primary" },
+                                ].map((m) => (
+                                  <div key={m.label} className="px-3 py-3 text-center"
+                                    style={{ borderColor: "var(--panel-divider)" }}>
+                                    <div className={`text-base font-bold ${m.color}`}>{m.value}</div>
+                                    <div className="text-[11px] text-muted-foreground/70 uppercase tracking-wide mt-0.5">{m.label}</div>
+                                  </div>
+                                ))}
+                              </div>
                             </div>
 
                             {/* Historical APY chart */}

@@ -288,20 +288,22 @@ export default function Landing() {
 
         {/* Live stats */}
         <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.32, ease: easeOut }}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-3xl">
-          {[
-            { label: "Total Value Locked", value: <Counter end={1420500} prefix="$" />, sub: "across all strategies", color: "text-primary" },
-            { label: "Active Users", value: <Counter end={342} />, sub: "wallets connected", color: "text-foreground" },
-            { label: "Best APY (Live)", value: <Counter end={24.5} suffix="%" decimals={1} />, sub: "Correlation & Decoupling", color: "text-green-600 dark:text-green-400" },
-          ].map((stat) => (
-            <TiltCard key={stat.label}>
-              <div className="glass-card px-5 py-5 text-center">
+          className="w-full max-w-3xl rounded-xl border overflow-hidden"
+          style={{ background: "rgba(124,111,160,0.05)", borderColor: "rgba(124,111,160,0.12)" }}>
+          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x"
+            style={{ borderColor: "rgba(124,111,160,0.1)" }}>
+            {[
+              { label: "Total Value Locked", value: <Counter end={1420500} prefix="$" />, sub: "across all strategies", color: "text-primary" },
+              { label: "Active Users", value: <Counter end={342} />, sub: "wallets connected", color: "text-foreground" },
+              { label: "Best APY (Live)", value: <Counter end={24.5} suffix="%" decimals={1} />, sub: "Correlation & Decoupling", color: "text-green-600 dark:text-green-400" },
+            ].map((stat) => (
+              <div key={stat.label} className="px-6 py-5 text-center" style={{ borderColor: "rgba(124,111,160,0.1)" }}>
                 <div className={`text-3xl font-black mb-1 ${stat.color}`}>{stat.value}</div>
-                <div className="text-xs font-bold text-foreground/80 uppercase tracking-wider">{stat.label}</div>
+                <div className="text-[11px] font-bold text-muted-foreground/70 uppercase tracking-wider">{stat.label}</div>
                 <div className="text-xs text-muted-foreground mt-0.5">{stat.sub}</div>
               </div>
-            </TiltCard>
-          ))}
+            ))}
+          </div>
         </motion.div>
       </section>
 

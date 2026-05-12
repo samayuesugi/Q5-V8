@@ -609,27 +609,25 @@ export default function Governance() {
         {/* ── Stats strip ── */}
         <motion.div
           initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease, delay: 0.06 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8"
+          className="rounded-xl border overflow-hidden mb-8"
+          style={{ background: "var(--panel-bg)", borderColor: "var(--panel-border)" }}
         >
-          {[
-            { label: "Total Proposals", value: String(proposals.length + 12), icon: <Scale size={14} className="text-primary" />, color: "text-primary" },
-            { label: "Passed",          value: "11",    icon: <ShieldCheck size={14} className="text-emerald-500" />, color: "text-emerald-500" },
-            { label: "Active Voters",   value: "2,840", icon: <Users size={14} className="text-secondary" />, color: "text-secondary" },
-            { label: "Quorum Required", value: "4%",    icon: <Target size={14} className="text-amber-500" />, color: "text-amber-500" },
-          ].map((s, i) => (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.24, ease, delay: 0.08 + i * 0.04 }}
-              className="rounded-2xl p-4"
-              style={{ background: "var(--panel-bg)", border: "1px solid var(--panel-border)" }}
-            >
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-                {s.icon} {s.label}
+          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0"
+            style={{ borderColor: "var(--panel-divider)" }}>
+            {[
+              { label: "Total Proposals", value: String(proposals.length + 12), color: "text-primary" },
+              { label: "Passed",          value: "11",    color: "text-emerald-500" },
+              { label: "Active Voters",   value: "2,840", color: "text-secondary" },
+              { label: "Quorum Required", value: "4%",    color: "text-amber-500" },
+            ].map((s) => (
+              <div key={s.label} className="px-5 py-4" style={{ borderColor: "var(--panel-divider)" }}>
+                <div className="text-[11px] text-muted-foreground/70 uppercase tracking-wide font-medium mb-1.5">
+                  {s.label}
+                </div>
+                <div className={`text-2xl font-black ${s.color}`}>{s.value}</div>
               </div>
-              <div className={`text-2xl font-black ${s.color}`}>{s.value}</div>
-            </motion.div>
-          ))}
+            ))}
+          </div>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
