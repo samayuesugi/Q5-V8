@@ -1,12 +1,13 @@
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Wallet, ArrowLeftRight, Vote } from "lucide-react";
+import { LayoutDashboard, Wallet, ArrowLeftRight, Vote, Sparkles } from "lucide-react";
 import { useWallet } from "@/lib/walletContext";
 
 const tabs = [
-  { href: "/vault",      label: "Dashboard",  icon: LayoutDashboard },
-  { href: "/wallet",     label: "Wallet",     icon: Wallet },
-  { href: "/bridge",     label: "Swap",       icon: ArrowLeftRight },
-  { href: "/governance", label: "Governance", icon: Vote },
+  { href: "/vault",        label: "Dashboard", icon: LayoutDashboard },
+  { href: "/wallet",       label: "Wallet",    icon: Wallet },
+  { href: "/bridge",       label: "Swap",      icon: ArrowLeftRight },
+  { href: "/intelligence", label: "AI",        icon: Sparkles },
+  { href: "/governance",   label: "Govern",    icon: Vote },
 ];
 
 export function BottomTabBar() {

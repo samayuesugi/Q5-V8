@@ -18,11 +18,11 @@ import Landing from "@/pages/Landing";
 import NotFound from "@/pages/not-found";
 
 // Lazy — split into separate chunks, load only when visited
-const Vault      = lazy(() => import("@/pages/Vault"));
-
-const Governance = lazy(() => import("@/pages/Governance"));
-const WalletPage = lazy(() => import("@/pages/Wallet"));
-const BridgePage = lazy(() => import("@/pages/Bridge"));
+const Vault           = lazy(() => import("@/pages/Vault"));
+const Governance      = lazy(() => import("@/pages/Governance"));
+const WalletPage      = lazy(() => import("@/pages/Wallet"));
+const BridgePage      = lazy(() => import("@/pages/Bridge"));
+const IntelligencePage = lazy(() => import("@/pages/Intelligence"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -100,6 +100,9 @@ function Router() {
                     </Route>
                     <Route path="/bridge">
                       {() => <ProtectedRoute component={BridgePage} />}
+                    </Route>
+                    <Route path="/intelligence">
+                      {() => <ProtectedRoute component={IntelligencePage} />}
                     </Route>
                     <Route component={NotFound} />
                   </Switch>

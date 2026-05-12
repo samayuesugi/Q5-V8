@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Q5Logo } from "./Q5Logo";
 import {
-  LayoutDashboard, Wallet, ArrowLeftRight, Vote,
+  LayoutDashboard, Wallet, ArrowLeftRight, Vote, Sparkles,
   Sun, Moon, Settings, LogOut, ChevronRight,
 } from "lucide-react";
 import { useTheme } from "@/lib/theme";
@@ -11,10 +11,11 @@ import { useState } from "react";
 import { SettingsDrawer } from "./SettingsDrawer";
 
 const navItems = [
-  { href: "/vault",      label: "Dashboard",  icon: LayoutDashboard },
-  { href: "/wallet",     label: "Wallet",     icon: Wallet },
-  { href: "/bridge",     label: "Swap",       icon: ArrowLeftRight },
-  { href: "/governance", label: "Governance", icon: Vote },
+  { href: "/vault",        label: "Dashboard",    icon: LayoutDashboard },
+  { href: "/wallet",       label: "Wallet",       icon: Wallet },
+  { href: "/bridge",       label: "Swap",         icon: ArrowLeftRight },
+  { href: "/intelligence", label: "Intelligence", icon: Sparkles },
+  { href: "/governance",   label: "Governance",   icon: Vote },
 ];
 
 function truncateAddress(address: string) {
