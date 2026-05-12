@@ -16,38 +16,72 @@ const STABLE_PRICES: PriceMap = {
   "binance-usd": 1,
 };
 
-export function usePrices() {
-  const [prices, setPrices] = useState<PriceMap>({ ...STABLE_PRICES });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+// Module-level cache so all hook instances share the same data
+let cachedPrices: PriceMap = { ...STABLE_PRICES };
+let lastFetch = 0;
+let inflight: Promise<void> | null = null;
+const TTL = 60_000;
 
-  const fetchPrices = async () => {
+async function fetchOnce(): Promise<void> {
+  const now = Date.now();
+  if (now - lastFetch < TTL) return;
+  if (inflight) return inflight;
+
+  inflight = (async () => {
     try {
       const res = await fetch(
         `https://api.coingecko.com/api/v3/simple/price?ids=${COINGECKO_IDS}&vs_currencies=usd`
       );
       if (!res.ok) throw new Error("bad response");
-      const data = await res.json();
+      const data = await res.json() as Record<string, { usd: number }>;
       const map: PriceMap = { ...STABLE_PRICES };
       for (const [id, val] of Object.entries(data)) {
-        map[id] = (val as { usd: number }).usd;
+        map[id] = val.usd;
       }
-      setPrices(map);
-      setError(false);
+      cachedPrices = map;
+      lastFetch = Date.now();
     } catch {
-      setError(true);
+      // keep previous prices on error
     } finally {
-      setLoading(false);
+      inflight = null;
     }
-  };
+  })();
+
+  return inflight;
+}
+
+// Fire once at module load so data is ready before any component mounts
+fetchOnce();
+
+export function usePrices() {
+  const [prices, setPrices] = useState<PriceMap>(cachedPrices);
+  const [loading, setLoading] = useState(lastFetch === 0);
 
   useEffect(() => {
-    fetchPrices();
-    const iv = setInterval(fetchPrices, 60_000);
-    return () => clearInterval(iv);
+    let cancelled = false;
+
+    fetchOnce().then(() => {
+      if (!cancelled) {
+        setPrices({ ...cachedPrices });
+        setLoading(false);
+      }
+    });
+
+    // Refresh on interval — share the module-level TTL guard
+    const iv = setInterval(() => {
+      lastFetch = 0; // force refresh
+      fetchOnce().then(() => {
+        if (!cancelled) setPrices({ ...cachedPrices });
+      });
+    }, TTL);
+
+    return () => {
+      cancelled = true;
+      clearInterval(iv);
+    };
   }, []);
 
-  return { prices, loading, error };
+  return { prices, loading, error: false };
 }
 
 export function getPriceForToken(coingeckoId: string, prices: PriceMap): number {

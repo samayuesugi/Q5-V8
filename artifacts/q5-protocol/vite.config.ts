@@ -55,7 +55,12 @@ export default defineConfig({
   },
   root: path.resolve(import.meta.dirname),
   optimizeDeps: {
-    include: ["react", "react-dom", "wagmi", "viem", "framer-motion"],
+    include: [
+      "react", "react-dom", "wagmi", "viem", "framer-motion",
+      "recharts", "wouter", "sonner", "@tanstack/react-query",
+      "lucide-react", "clsx", "tailwind-merge", "class-variance-authority",
+      "qrcode.react", "date-fns",
+    ],
   },
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
@@ -85,6 +90,21 @@ export default defineConfig({
     allowedHosts: true,
     fs: {
       strict: true,
+    },
+    warmup: {
+      clientFiles: [
+        "./src/pages/Vault.tsx",
+        "./src/pages/Wallet.tsx",
+        "./src/pages/Bridge.tsx",
+        "./src/pages/Governance.tsx",
+        "./src/pages/Intelligence.tsx",
+        "./src/components/Sidebar.tsx",
+        "./src/components/BottomTabBar.tsx",
+        "./src/components/wallet/WalletDashboard.tsx",
+        "./src/components/wallet/AuthScreen.tsx",
+        "./src/lib/walletContext.tsx",
+        "./src/hooks/usePrices.ts",
+      ],
     },
   },
   preview: {

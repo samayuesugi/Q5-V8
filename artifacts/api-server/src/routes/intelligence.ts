@@ -5,6 +5,25 @@ const router = Router();
 
 const COINGECKO_BASE = "https://api.coingecko.com/api/v3";
 
+// ── Simple in-memory cache to respect CoinGecko free-tier rate limits ──
+const cache = new Map<string, { data: unknown; ts: number }>();
+const TTL: Record<string, number> = {
+  coins:   60_000,   // 1 min
+  market:  60_000,
+  history: 120_000,  // 2 min
+};
+
+function cacheGet(key: string, kind: keyof typeof TTL): unknown | null {
+  const entry = cache.get(key);
+  if (!entry) return null;
+  if (Date.now() - entry.ts > TTL[kind]) { cache.delete(key); return null; }
+  return entry.data;
+}
+
+function cacheSet(key: string, data: unknown) {
+  cache.set(key, { data, ts: Date.now() });
+}
+
 async function cgFetch(path: string) {
   const res = await fetch(`${COINGECKO_BASE}${path}`, {
     headers: { Accept: "application/json" },
@@ -14,10 +33,14 @@ async function cgFetch(path: string) {
 }
 
 router.get("/intelligence/coins", async (req, res) => {
+  const key = "coins";
+  const cached = cacheGet(key, "coins");
+  if (cached) { res.json(cached); return; }
   try {
     const data = await cgFetch(
       "/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1&sparkline=false&price_change_percentage=1h,24h,7d"
     );
+    cacheSet(key, data);
     res.json(data);
   } catch (err) {
     req.log.error(err);
@@ -26,10 +49,14 @@ router.get("/intelligence/coins", async (req, res) => {
 });
 
 router.get("/intelligence/market/:id", async (req, res) => {
+  const key = `market:${req.params.id}`;
+  const cached = cacheGet(key, "market");
+  if (cached) { res.json(cached); return; }
   try {
     const data = await cgFetch(
       `/coins/${req.params.id}?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false`
     );
+    cacheSet(key, data);
     res.json(data);
   } catch (err) {
     req.log.error(err);
@@ -39,10 +66,14 @@ router.get("/intelligence/market/:id", async (req, res) => {
 
 router.get("/intelligence/history/:id", async (req, res) => {
   const days = req.query.days ?? "30";
+  const key = `history:${req.params.id}:${days}`;
+  const cached = cacheGet(key, "history");
+  if (cached) { res.json(cached); return; }
   try {
     const data = await cgFetch(
       `/coins/${req.params.id}/market_chart?vs_currency=usd&days=${days}&interval=daily`
     );
+    cacheSet(key, data);
     res.json(data);
   } catch (err) {
     req.log.error(err);

@@ -122,8 +122,9 @@ export default function Intelligence() {
 
   const loadHistory = useCallback(async (coinId: string, days: number) => {
     const r = await fetch(`${API}/api/intelligence/history/${coinId}?days=${days}`);
-    const raw = await r.json() as { prices: [number, number][] };
-    rawHistory.current = raw;
+    const raw = await r.json() as { prices?: [number, number][] };
+    if (!raw?.prices?.length) return;
+    rawHistory.current = { prices: raw.prices };
     setHistory(
       raw.prices.map(([ts, p]: [number, number]) => ({
         date: new Date(ts).toLocaleDateString("en-US", { month: "short", day: "numeric" }),
